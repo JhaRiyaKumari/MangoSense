@@ -1,0 +1,20 @@
+# Virtual Environments
+.venv/
+env/
+venv/
+
+# Python Cache
+__pycache__/
+*.pyc
+*.pyo
+
+# IDE & OS settings
+.vscode/
+.idea/
+.DS_Store
+
+# Large Files (>100MB Git Limit)
+Models/mangosense_stacking_ensemble.pkl
+*.tmp
+# Large image dataset
+Datasets/Raw/Image_Dataset/
