@@ -1,6 +1,0 @@
-Model Algorithm,R2 Score,MAE (t/ha),RMSE (t/ha),Accuracy (%),F1 Score,Training Time (s)
-XGBoost Regressor (Proposed),0.9818,0.218,0.2734,97.79,0.9556,14.88
-Deep Neural Net (ANN/MLP),0.962,0.2448,0.3948,97.14,0.9478,136.21
-Extra Trees Regressor,0.9475,0.3682,0.4642,96.23,0.927,7.72
-Random Forest (RF),0.9455,0.3781,0.4729,96.21,0.9257,56.85
-Support Vector Regressor (Fast SVR),0.569,0.6508,1.3293,91.33,0.8712,5.79

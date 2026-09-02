@@ -13,7 +13,7 @@ from sklearn.metrics import (
 from sklearn.preprocessing import OneHotEncoder
 from sklearn.compose import ColumnTransformer
 from sklearn.pipeline import Pipeline
-from feature_engineering import engineer_features
+from Training.feature_engineering import engineer_features
 
 print("--- [MangoSense Complete Training & Precision/Accuracy Evaluation] ---")
 
