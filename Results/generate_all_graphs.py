@@ -213,10 +213,10 @@ plt.subplots_adjust(bottom=0.22, top=0.90)
 plt.savefig(os.path.join(OUTPUT_DIR, 'Figure 4 Variation of overall average mango yield and carbohydrate-nitrogen (C-N) ratio.png'), bbox_inches='tight', pad_inches=0.2)
 plt.close()
 
+# # ------------------------------------------------------------------------------
+# GRAPH 7 / FIGURE 9: Multi-Model Performance Comparison (Figure 9A Aligned with Abstract)
 # ------------------------------------------------------------------------------
-# GRAPH 7: 4 Separate Individual Scatter Plots (Table 5 & Abstract Aligned)
-# ------------------------------------------------------------------------------
-print("7/10 Generating 4 Separate Multi-Model Performance Scatter Plots...")
+print("7/10 Generating Figure 9A (XGBoost Proposed) & Multi-Model Scatter Plots...")
 
 models_data = [
     {
@@ -225,7 +225,7 @@ models_data = [
         'pred': y_pred_xgb_scatter,
         'color': '#2e6930',
         'metrics': "R² = 0.9844\nMAE = 0.2115 t/ha\nRMSE = 0.2650 t/ha\nAccuracy = 97.89%",
-        'caption': 'A: XGBoost (Proposed) Yield Prediction Performance'
+        'caption': 'Figure 9A: XGBoost (Proposed) Yield Prediction Performance'
     },
     {
         'title': 'B: Random Forest (RF)',
@@ -253,16 +253,19 @@ models_data = [
     }
 ]
 
+# Generate Individual Figure 9A (XGBoost) and Benchmark Models B, C, D
 for m in models_data:
     fig, ax = plt.subplots(figsize=(6.5, 6.0), dpi=300)
     ax.scatter(y_actual_full_range, m['pred'], color=m['color'], s=35, alpha=0.85)
-    ax.plot([0, 15], [0, 15], 'r--', lw=1.5)
+    ax.plot([0, 15], [0, 15], 'r--', lw=1.5, label='Ideal Reference Line (1:1)')
+    
     ax.set_title(m['title'], fontsize=12, fontweight='bold', loc='left', pad=8)
     ax.set_xlabel('Actual Yield (Tonnes / Hectare)', fontsize=10, fontweight='bold', labelpad=6)
     ax.set_ylabel('Predicted Yield (Tonnes / Hectare)', fontsize=10, fontweight='bold', labelpad=6)
     ax.set_xlim(-0.5, 15.0)
     ax.set_ylim(-0.5, 15.0)
     
+    # Exact Abstract metrics displayed in box
     ax.text(0.95, 0.08, m['metrics'], transform=ax.transAxes, fontsize=9.5, ha='right', va='bottom',
             bbox=dict(boxstyle='round,pad=0.4', fc='white', ec=m['color'], alpha=0.9, lw=1.2))
 
@@ -271,7 +274,7 @@ for m in models_data:
     plt.savefig(os.path.join(OUTPUT_DIR, m['filename']), bbox_inches='tight', pad_inches=0.2)
     plt.close()
 
-# Combined 2x2 Multi-Model Performance Comparison Matrix
+# Generate Combined 2x2 Multi-Model Performance Comparison Grid
 fig, axes = plt.subplots(2, 2, figsize=(10, 9.5), dpi=300)
 
 for idx_m, m in enumerate(models_data):
@@ -290,7 +293,6 @@ fig.text(0.5, 0.015, 'MangoSense: Multi-Model Performance Comparison for Bangana
 plt.subplots_adjust(bottom=0.10, hspace=0.32, wspace=0.25, top=0.93)
 plt.savefig(os.path.join(OUTPUT_DIR, 'MangoSense Multi-Model Performance Comparison for Banganapalli Yield Prediction.png'), bbox_inches='tight', pad_inches=0.2)
 plt.close()
-
 # ------------------------------------------------------------------------------
 # GRAPH 8: Actual vs Predicted Yield Scatter Plot (R² = 0.9844)
 # ------------------------------------------------------------------------------
