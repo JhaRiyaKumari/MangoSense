@@ -31,7 +31,7 @@ MangoSense is a Banganapalli mango yield-prediction project using multi-source a
 ### 1. Clone the repository
 
 ```bash
-git clone <YOUR-GITHUB-REPOSITORY-URL>
+git clone https://github.com/JhaRiyaKumari/MangoSense.git
 cd MangoSense
 ```
 
