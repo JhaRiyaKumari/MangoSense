@@ -12,7 +12,7 @@ import pandas as pd
 from Training.feature_engineering import engineer_features
 
 ROOT = Path(__file__).resolve().parent
-MODEL_PATH = ROOT / "Models" / "mangosense_xgboost_anganapalli.pkl"
+MODEL_PATH = ROOT / "Models" / "mangosense_xgboost_banganapalli.pkl"
 
 SAMPLE = {
     "State": "Andhra Pradesh",

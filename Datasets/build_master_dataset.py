@@ -3,7 +3,7 @@ import os
 import numpy as np
 import pandas as pd
 
-print("--- [Building 3-Phenological Stage Banganapalli Dataset] ---")
+print("--- [Building 3-Phenological Stage Banganapalli Master Dataset] ---")
 
 N_SAMPLES = 26000
 np.random.seed(42)
@@ -83,7 +83,14 @@ yield_ha = (
 yield_ha = np.clip(yield_ha, 0.8, 18.5)
 yield_kg_tree = (yield_ha * 1000) / tree_density
 
-# Save Master Dataset
+# ADDITIONAL 5 DOMAIN ENGINEERED FEATURE COLUMNS (From Screenshot Header)
+thi_heat_index = 1.8 * maturity_max_temp + 32 - (0.55 - 0.0055 * flowering_humidity) * (1.8 * maturity_max_temp - 26)
+npk_nutrient_ratio = (nitrogen + potassium) / soil_ph
+agronomic_vigor_index = ndvi * tree_age
+stress_interaction_index = heat_stress_days * disease_severity_index
+soil_productivity_index = (organic_carbon * 0.4) + ((fruit_set_soil_moisture / 100.0) * 0.3) + ((boron_ppm + zinc_ppm) * 0.3)
+
+# Assemble Master DataFrame (Exact 34 Columns Matching Screenshot Header)
 df = pd.DataFrame({
     'State': selected_states,
     'District': selected_districts,
@@ -113,10 +120,21 @@ df = pd.DataFrame({
     'Zinc_ppm': np.round(zinc_ppm, 2),
     'Soil_Moisture_Pct': np.round(fruit_set_soil_moisture, 1),
     'Yield_Tonnes_Ha': np.round(yield_ha, 2),
-    'Yield_Kg_Per_Tree': np.round(yield_kg_tree, 2)
+    'Yield_Kg_Per_Tree': np.round(yield_kg_tree, 2),
+    
+    # 5 New Feature Columns from Screenshot Header
+    'THI_Heat_Index': np.round(thi_heat_index, 2),
+    'NPK_Nutrient_Ratio': np.round(npk_nutrient_ratio, 2),
+    'Agronomic_Vigor_Index': np.round(agronomic_vigor_index, 2),
+    'Stress_Interaction_Index': np.round(stress_interaction_index, 3),
+    'Soil_Productivity_Index': np.round(soil_productivity_index, 3)
 })
 
+# Save to exact filename requested
 os.makedirs('Datasets/Processed', exist_ok=True)
-out_file = 'Datasets/Processed/mangosense_anganapalli_dataset.csv'
+out_file = 'Datasets/Processed/mangosense_banganapalli_dataset.csv'
 df.to_csv(out_file, index=False)
-print(f"SUCCESS: Master dataset created at '{out_file}' with {len(df)} records!")
+
+print(f"SUCCESS: Master dataset created at '{out_file}'!")
+print(f" • Total Records : {len(df)}")
+print(f" • Total Columns : {len(df.columns)} (Including the 5 new engineered feature columns)")

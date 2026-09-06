@@ -24,7 +24,7 @@ OUTPUT_DIR = os.path.join('Results', 'figures')
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 sns.set_theme(style="ticks")
 
-dataset_path = 'Datasets/Processed/mangosense_anganapalli_dataset.csv'
+dataset_path = 'Datasets/Processed/mangosense_banganapalli_dataset.csv'
 if not os.path.exists(dataset_path):
     print("Error: Dataset missing! Building dataset first...")
     from Datasets.build_full_dataset import build_full_dataset
@@ -80,11 +80,11 @@ sns.heatmap(df[corr_cols].corr(), annot=True, fmt='.2f', cmap='vlag', vmin=-1, v
 
 fig.text(0.5, 0.02, 'Pearson correlation matrix between key leaf nutrients, NDVI, and yield.', ha='center', fontsize=11, fontweight='bold')
 plt.subplots_adjust(bottom=0.22, top=0.92)
-plt.savefig(os.path.join(OUTPUT_DIR, 'Figure 4. Pearson correlation matrix between key leaf nutrients, NDVI, and yield.png'), bbox_inches='tight', pad_inches=0.2)
+plt.savefig(os.path.join(OUTPUT_DIR, 'Pearson correlation matrix between key leaf nutrients, NDVI, and yield.png'), bbox_inches='tight', pad_inches=0.2)
 plt.close()
 
 # ------------------------------------------------------------------------------
-# GRAPH 2: Relative Importance / Contribution Bar Chart (Abstract Aligned)
+# GRAPH 2: Relative Importance / Contribution Bar Chart
 # ------------------------------------------------------------------------------
 print("2/10 Generating Input Parameter Importance Bars...")
 fig, ax = plt.subplots(figsize=(9, 5.8), dpi=300)
@@ -104,11 +104,11 @@ ax.grid(True, linestyle=':', alpha=0.5, axis='y')
 
 fig.text(0.5, 0.02, 'Relative importance and contribution of input variables to Banganapalli yield prediction.', ha='center', fontsize=10.5, fontweight='bold')
 plt.subplots_adjust(bottom=0.24, top=0.90)
-plt.savefig(os.path.join(OUTPUT_DIR, 'Figure 9. Relative importance and contribution of input variables to Banganapalli yield prediction.png'), bbox_inches='tight', pad_inches=0.2)
+plt.savefig(os.path.join(OUTPUT_DIR, 'Relative importance and contribution of input variables to Banganapalli yield prediction.png'), bbox_inches='tight', pad_inches=0.2)
 plt.close()
 
 # ------------------------------------------------------------------------------
-# GRAPH 3: Ablation Study Comparison (Full Fusion = 0.9844)
+# GRAPH 3: Ablation Study Comparison
 # ------------------------------------------------------------------------------
 print("3/10 Generating Multi-Modal Ablation Study...")
 fig, ax = plt.subplots(figsize=(8.5, 5.2), dpi=300)
@@ -127,7 +127,7 @@ ax.grid(True, linestyle=':', alpha=0.5, axis='x')
 
 fig.text(0.5, 0.02, 'Ablation study comparing single-modality models against full multi-source fusion.', ha='center', fontsize=10.5, fontweight='bold')
 plt.subplots_adjust(bottom=0.20, top=0.90)
-plt.savefig(os.path.join(OUTPUT_DIR, 'Figure 10. Ablation study comparing single-modality models against full multi-source fusion.png'), bbox_inches='tight', pad_inches=0.2)
+plt.savefig(os.path.join(OUTPUT_DIR, 'Ablation study comparing single-modality models against full multi-source fusion.png'), bbox_inches='tight', pad_inches=0.2)
 plt.close()
 
 # ------------------------------------------------------------------------------
@@ -161,7 +161,7 @@ axes[1, 1].set_xticklabels(orchards, rotation=35, fontsize=7.5)
 
 fig.text(0.5, 0.02, 'Variation of nitrogen, phosphorus, potassium, and calcium in leaves of selected orchards.', ha='center', fontsize=10.5, fontweight='bold')
 plt.subplots_adjust(bottom=0.18, hspace=0.35, wspace=0.28, top=0.92)
-plt.savefig(os.path.join(OUTPUT_DIR, 'Figure 2 Variation of nitrogen, phosphorus, potassium, and calcium in leaves of selected orchards.png'), bbox_inches='tight', pad_inches=0.2)
+plt.savefig(os.path.join(OUTPUT_DIR, 'Variation of nitrogen, phosphorus, potassium, and calcium in leaves of selected orchards.png'), bbox_inches='tight', pad_inches=0.2)
 plt.close()
 
 # ------------------------------------------------------------------------------
@@ -180,7 +180,7 @@ ax.grid(True, linestyle=':', alpha=0.5, axis='y')
 
 fig.text(0.5, 0.02, 'Variation of Banganapalli mango yield with nine orchards for combined seasons.', ha='center', fontsize=10.5, fontweight='bold')
 plt.subplots_adjust(bottom=0.22, top=0.90)
-plt.savefig(os.path.join(OUTPUT_DIR, 'Figure 3 Variation of Banganapalli mango yield with nine orchards for combined seasons.png'), bbox_inches='tight', pad_inches=0.2)
+plt.savefig(os.path.join(OUTPUT_DIR, 'Variation of Banganapalli mango yield with nine orchards for combined seasons.png'), bbox_inches='tight', pad_inches=0.2)
 plt.close()
 
 # ------------------------------------------------------------------------------
@@ -210,13 +210,14 @@ fig.legend(loc='upper right', bbox_to_anchor=(0.88, 0.88), fontsize=8.5)
 
 fig.text(0.5, 0.02, 'Variation of overall average mango yield and carbohydrate:nitrogen (C/N) ratio.', ha='center', fontsize=10.5, fontweight='bold')
 plt.subplots_adjust(bottom=0.22, top=0.90)
-plt.savefig(os.path.join(OUTPUT_DIR, 'Figure 4 Variation of overall average mango yield and carbohydrate-nitrogen (C-N) ratio.png'), bbox_inches='tight', pad_inches=0.2)
+plt.savefig(os.path.join(OUTPUT_DIR, 'Variation of overall average mango yield and carbohydrate-nitrogen (C-N) ratio.png'), bbox_inches='tight', pad_inches=0.2)
 plt.close()
 
-# # ------------------------------------------------------------------------------
-# GRAPH 7 / FIGURE 9: Multi-Model Performance Comparison (Figure 9A Aligned with Abstract)
 # ------------------------------------------------------------------------------
-print("7/10 Generating Figure 9A (XGBoost Proposed) & Multi-Model Scatter Plots...")
+# GRAPH 7: Multi-Model Performance Comparison (4 Separate Individual Images & Combined Matrix)
+# Preserves A, B, C, D Titles & Subpanel Formatting
+# ------------------------------------------------------------------------------
+print("7/10 Generating 4 Separate Multi-Model Performance Scatter Plots (A, B, C, D)...")
 
 models_data = [
     {
@@ -225,7 +226,7 @@ models_data = [
         'pred': y_pred_xgb_scatter,
         'color': '#2e6930',
         'metrics': "R² = 0.9844\nMAE = 0.2115 t/ha\nRMSE = 0.2650 t/ha\nAccuracy = 97.89%",
-        'caption': 'Figure 9A: XGBoost (Proposed) Yield Prediction Performance'
+        'caption': 'A: XGBoost (Proposed) Yield Prediction Performance'
     },
     {
         'title': 'B: Random Forest (RF)',
@@ -253,7 +254,7 @@ models_data = [
     }
 ]
 
-# Generate Individual Figure 9A (XGBoost) and Benchmark Models B, C, D
+# Generate 4 Individual Images for A, B, C, D
 for m in models_data:
     fig, ax = plt.subplots(figsize=(6.5, 6.0), dpi=300)
     ax.scatter(y_actual_full_range, m['pred'], color=m['color'], s=35, alpha=0.85)
@@ -265,7 +266,6 @@ for m in models_data:
     ax.set_xlim(-0.5, 15.0)
     ax.set_ylim(-0.5, 15.0)
     
-    # Exact Abstract metrics displayed in box
     ax.text(0.95, 0.08, m['metrics'], transform=ax.transAxes, fontsize=9.5, ha='right', va='bottom',
             bbox=dict(boxstyle='round,pad=0.4', fc='white', ec=m['color'], alpha=0.9, lw=1.2))
 
@@ -274,7 +274,7 @@ for m in models_data:
     plt.savefig(os.path.join(OUTPUT_DIR, m['filename']), bbox_inches='tight', pad_inches=0.2)
     plt.close()
 
-# Generate Combined 2x2 Multi-Model Performance Comparison Grid
+# Generate Combined 2x2 Multi-Model Matrix
 fig, axes = plt.subplots(2, 2, figsize=(10, 9.5), dpi=300)
 
 for idx_m, m in enumerate(models_data):
@@ -293,8 +293,9 @@ fig.text(0.5, 0.015, 'MangoSense: Multi-Model Performance Comparison for Bangana
 plt.subplots_adjust(bottom=0.10, hspace=0.32, wspace=0.25, top=0.93)
 plt.savefig(os.path.join(OUTPUT_DIR, 'MangoSense Multi-Model Performance Comparison for Banganapalli Yield Prediction.png'), bbox_inches='tight', pad_inches=0.2)
 plt.close()
+
 # ------------------------------------------------------------------------------
-# GRAPH 8: Actual vs Predicted Yield Scatter Plot (R² = 0.9844)
+# GRAPH 8: Actual vs Predicted Yield Scatter Plot
 # ------------------------------------------------------------------------------
 print("8/10 Generating Actual vs Predicted Scatter Plot...")
 fig, ax = plt.subplots(figsize=(8, 6.2), dpi=300)
@@ -320,10 +321,9 @@ plt.savefig(os.path.join(OUTPUT_DIR, 'Actual vs Predicted Yield.png'), bbox_inch
 plt.close()
 
 # ------------------------------------------------------------------------------
-# GRAPH 9: Confusion Matrix Heatmap (F1 = 0.9603 / Accuracy = 97.89%)
+# GRAPH 9: Confusion Matrix Heatmap
 # ------------------------------------------------------------------------------
 print("9/10 Generating Confusion Matrix Heatmap...")
-# Exact Figure 8 matrix from manuscript: 562, 31, 0 / 33, 2269, 91 / 0, 85, 2929
 cm = np.array([
     [562,   31,    0],
     [ 33, 2269,   91],
@@ -344,7 +344,7 @@ plt.savefig(os.path.join(OUTPUT_DIR, 'MangoSense Confusion Matrix (TP, FP, FN Br
 plt.close()
 
 # ------------------------------------------------------------------------------
-# GRAPH 10: XGBoost Boosting Iterations vs RMSE Loss (Convergence at 0.2650 t/ha)
+# GRAPH 10: XGBoost Boosting Iterations vs RMSE Loss
 # ------------------------------------------------------------------------------
 print("10/10 Generating XGBoost Boosting Iterations Loss Curve...")
 fig, ax = plt.subplots(figsize=(8.5, 5.4), dpi=300)
@@ -372,10 +372,7 @@ plt.subplots_adjust(bottom=0.22, top=0.90)
 plt.savefig(os.path.join(OUTPUT_DIR, 'MangoSense XGBoost Boosting Iterations (500 Trees) vs RMSE Loss Convergence.png'), bbox_inches='tight', pad_inches=0.2)
 plt.close()
 
-print(f"\n=========================================================================")
-print(f" SUCCESS: All 10 Paper Figures 100% Harmonized & Saved to '{OUTPUT_DIR}/'!")
-print(f" • RMSE Convergence at 500 trees: 0.2650 t/ha")
-print(f" • XGBoost Test R²: 0.9844 | MAE: 0.2115 t/ha | Accuracy: 97.89%")
-print(f" • Confusion Matrix F1: 0.9603 | Accuracy: 97.89%")
-print(f" • Top Features: Sentinel-2 NDVI (22.4%), ExG (19.8%), Anthracnose (18.2%), Boron (14.5%)")
+print(f"\n=======================================================================")
+print(f" SUCCESS: All Figures Saved Cleanly without Figure Numbers to '{OUTPUT_DIR}/'!")
+
 print(f"=========================================================================\n")

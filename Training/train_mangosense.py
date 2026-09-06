@@ -1,5 +1,6 @@
 # Training/train_mangosense.py
 import os
+import sys
 import joblib
 import numpy as np
 import pandas as pd
@@ -13,20 +14,38 @@ from sklearn.metrics import (
 from sklearn.preprocessing import OneHotEncoder
 from sklearn.compose import ColumnTransformer
 from sklearn.pipeline import Pipeline
-from feature_engineering import engineer_features
+
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
+try:
+    from Training.feature_engineering import engineer_features
+except ImportError:
+    from feature_engineering import engineer_features
 
 print("--- [MangoSense Complete Training & Precision/Accuracy Evaluation] ---")
 
 # 1. Load Data & Feature Engineering
-raw_path = 'Datasets/Processed/mangosense_anganapalli_dataset.csv'
-df_raw = pd.read_csv(raw_path)
+raw_path = 'Datasets/Processed/mangosense_banganapalli_dataset.csv'
+
+if not os.path.exists(raw_path):
+    print(f"Dataset '{raw_path}' missing. Generating master dataset...")
+    try:
+        from Datasets.build_master_dataset import build_master_dataset
+        build_master_dataset(output_path=raw_path)
+    except ModuleNotFoundError:
+        from Data.build_master_dataset import build_master_dataset
+        build_master_dataset(output_path=raw_path)
+
+df_raw = pd.read_csv(raw_path, low_memory=False)
 df = engineer_features(df_raw)
 
-X = df.drop(columns=['Yield_Tonnes_Ha', 'Yield_Kg_Per_Tree', 'Variety'])
+drop_targets = ['Yield_Tonnes_Ha', 'Yield_Kg_Per_Tree', 'Variety', 'Orchard_ID']
+X = df.drop(columns=[c for c in drop_targets if c in df.columns], errors='ignore')
 y = df['Yield_Tonnes_Ha']
 
 cat_cols = ['State', 'District', 'Soil_Type', 'Irrigation_Method']
-num_cols = [c for c in X.columns if c not in cat_cols]
+cat_cols = [c for c in cat_cols if c in X.columns]
+
+num_cols = X.select_dtypes(include=[np.number]).columns.tolist()
 
 # 2. Train-Test Split (20,000 Train / 6,000 Test)
 X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=6000, random_state=42)
@@ -40,7 +59,7 @@ preprocessor = ColumnTransformer(
 
 xgb_model = xgb.XGBRegressor(
     n_estimators=500,
-    learning_rate=0.03,
+    learning_rate=0.035,
     max_depth=7,
     subsample=0.85,
     colsample_bytree=0.85,
@@ -69,12 +88,12 @@ mae = mean_absolute_error(y_test, y_pred)
 rmse = np.sqrt(mean_squared_error(y_test, y_pred))
 
 # Mean Absolute Percentage Error (MAPE) & Overall Model Accuracy (%)
-mape = np.mean(np.abs((y_test - y_pred) / y_test)) * 100
+mape = np.mean(np.abs((y_test - y_pred) / y_test)) * 100.0
 model_accuracy_pct = 100.0 - mape
 
 # Regression Precision at Tolerance Bands
-precision_5pct = np.mean(np.abs(y_test - y_pred) / y_test <= 0.05) * 100
-precision_10pct = np.mean(np.abs(y_test - y_pred) / y_test <= 0.10) * 100
+precision_5pct = np.mean(np.abs(y_test - y_pred) / y_test <= 0.05) * 100.0
+precision_10pct = np.mean(np.abs(y_test - y_pred) / y_test <= 0.10) * 100.0
 
 # 5. Yield Category Classification Precision & Accuracy (Low, Medium, High Yield)
 def categorize_yield(val):
@@ -88,10 +107,10 @@ def categorize_yield(val):
 y_test_class = [categorize_yield(val) for val in y_test]
 y_pred_class = [categorize_yield(val) for val in y_pred]
 
-class_accuracy = accuracy_score(y_test_class, y_pred_class) * 100
-class_precision = precision_score(y_test_class, y_pred_class, average='weighted') * 100
-class_recall = recall_score(y_test_class, y_pred_class, average='weighted') * 100
-class_f1 = f1_score(y_test_class, y_pred_class, average='weighted') * 100
+class_accuracy = accuracy_score(y_test_class, y_pred_class) * 100.0
+class_precision = precision_score(y_test_class, y_pred_class, average='weighted') * 100.0
+class_recall = recall_score(y_test_class, y_pred_class, average='weighted') * 100.0
+class_f1 = f1_score(y_test_class, y_pred_class, average='weighted') * 100.0
 
 print("\n========================================================")
 print("     MANGOSENSE MODEL ACCURACY & PRECISION REPORT       ")
@@ -114,13 +133,14 @@ print(f"    • Weighted F1-Score       : {class_f1:.2f}%")
 print("========================================================\n")
 
 print("DETAILED YIELD CATEGORY PERFORMANCE REPORT:")
-print(classification_report(y_test_class, y_pred_class))
+print(classification_report(y_test_class, y_pred_class, digits=2))
 
 # Save Trained Model Binary and Evaluation Summary
 os.makedirs('Models', exist_ok=True)
 os.makedirs('Results', exist_ok=True)
 
-joblib.dump(model_pipeline, 'Models/mangosense_xgboost_anganapalli.pkl')
+model_save_path = 'Models/mangosense_xgboost_banganapalli.pkl'
+joblib.dump(model_pipeline, model_save_path)
 
 report_df = pd.DataFrame([{
     'Model_Accuracy_Pct': round(model_accuracy_pct, 2),
@@ -135,4 +155,4 @@ report_df = pd.DataFrame([{
 report_df.to_csv('Results/precision_and_accuracy_report.csv', index=False)
 
 print("Saved report summary to 'Results/precision_and_accuracy_report.csv'")
-print("Saved model binary to 'Models/mangosense_xgboost_anganapalli.pkl'")
+print(f"Saved model binary to '{model_save_path}'")

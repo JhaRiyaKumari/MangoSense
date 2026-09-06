@@ -1,2 +1,2 @@
 Model_Accuracy_Pct,R2_Score,MAE_Tonnes_Ha,RMSE_Tonnes_Ha,Precision_5Pct_Tolerance,Precision_10Pct_Tolerance,Yield_Category_Accuracy,Yield_Category_Precision
-97.12,0.9899,0.2183,0.2776,88.03,97.32,95.57,95.56
+97.15,0.9899,0.2166,0.2767,88.03,97.18,95.52,95.51
